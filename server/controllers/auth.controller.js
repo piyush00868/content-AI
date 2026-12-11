@@ -100,7 +100,7 @@ export const loginUser = async (req, res) => {
     if (!user || !checkPassword) {
       return res
         .status(401)
-        .json({ success: false, message: "Invalid email or password" });
+        .json({ success: false, message: "Invalid password" });
     }
 
     generateToken(user.id, res);
