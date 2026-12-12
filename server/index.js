@@ -3,10 +3,18 @@ import dotenv from "dotenv";
 import cookieParser from "cookie-parser";
 import { connectDB } from "./lib/db.js";
 import authRouter from "./routes/auth.route.js";
+import cors from "cors";
+
 dotenv.config();
 
 const app = express();
 
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL,
+    credentials: true,
+  })
+)
 app.use(cookieParser());
 app.use(express.json());
 
