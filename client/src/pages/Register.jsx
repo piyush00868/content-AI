@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { Label } from "@/components/ui/label";
 import { Input } from "@base-ui/react";
 import { CardContent } from "@/components/ui/card";
-
+import { Button } from "@/components/ui/button";
 
 function Register() {
   return (
@@ -41,6 +41,43 @@ function Register() {
                 required
                 className="h-12 w-full rounded-xl border-2 border-[#404040] bg-[#202020] px-4 text-sm text-white sm:h-14 sm:text-base"
               />
+            </div>
+
+            <div className="space-y-2">
+              <Label
+                htmlFor="email"
+                className="text-sm text-white sm:text-base"
+              >
+                Email
+              </Label>
+              <Input
+                id="email"
+                placeholder="xyz@example.com"
+                required
+                className="h-12 w-full rounded-xl border-2 border-[#404040] bg-[#202020] px-4 text-sm text-white sm:h-14 sm:text-base"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="pass" className="text-sm text-white sm:text-base">
+                Password
+              </Label>
+              <Input
+                id="pass"
+                type="password"
+                placeholder="********"
+                required
+                className="h-12 w-full rounded-xl border-2 border-[#404040] bg-[#202020] px-4 text-sm text-white sm:h-14 sm:text-base"
+              />
+            </div>
+
+            <div className="-mx-5 border-t border-[#353535] px-5 pt-5 sm:-mx-8 sm:px-7 sm:pt-8">
+              <Button
+                type="submit"
+                className="h-12 w-full rounded-xl text-black hover:bg-gray-200 sm:h-14 sm:text-base bg-white"
+              >
+                Register Now
+              </Button>
             </div>
           </form>
         </CardContent>
