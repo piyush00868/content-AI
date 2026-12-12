@@ -7,8 +7,6 @@ const generateToken = (userId, res) => {
   const token = jwt.sign({ userId }, process.env.JWT_SECRET, {
     expiresIn: "1h",
   });
-  console.log("Generated token:", token);
-
   // Set the token in a cookie
   res.cookie("token", token, {
     httpOnly: true, // Set to true to prevent client-side access
