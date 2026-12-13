@@ -22,7 +22,7 @@ function AuthScreen() {
       <Card className="w-full max-w-md">
         <CardHeader className="flex flex-col items-center text-center">
           <div className="mb flex size-12 items-center justify-center rounded-xl bg-gray-800">
-            <Sparkles className="size-6" />
+            <Sparkles className="size-6" color="white" />
           </div>
 
           <CardTitle className="text-2xl ">Welcome to ContentAI</CardTitle>
