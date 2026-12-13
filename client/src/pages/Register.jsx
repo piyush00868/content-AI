@@ -8,6 +8,8 @@ import { CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import api from "../api";
+import { useNavigate } from "react-router-dom";
+
 
 function Register({onLogin}) {
   const [name, setName] = useState("");
@@ -16,7 +18,7 @@ function Register({onLogin}) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const navigate = useNavigate();
-  
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
