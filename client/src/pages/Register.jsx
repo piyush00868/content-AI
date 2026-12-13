@@ -9,13 +9,14 @@ import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import api from "../api";
 
-function Register() {
+function Register({onLogin}) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-
+  const navigate = useNavigate();
+  
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -27,7 +28,8 @@ function Register() {
         password,
       });
 
-      console.log(result.data);
+      onLogin(result.data.user); // Call the onLogin function with the user data
+      navigate("/dashboard", { replace: true }); // Navigate to the dashboard after successful registration
       setLoading(false);
     } catch (error) {
       console.error(error);
