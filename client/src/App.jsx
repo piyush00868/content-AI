@@ -8,6 +8,7 @@ import { Navigate } from "react-router-dom";
 import { useEffect } from "react";
 import api from "./api";
 
+
 import {
   Card,
   CardHeader,
@@ -109,7 +110,7 @@ function App() {
       />
       <Route
         path="/Dashboard"
-        element={user ? <Dashboard user={user} /> : <Navigate to="/" replace />}
+        element={user ? <Dashboard onLogout={setUser} /> : <Navigate to="/" replace />}
       />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
