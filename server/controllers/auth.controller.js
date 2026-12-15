@@ -128,3 +128,25 @@ export const logout = async (req, res) => {
   });
   return res.status(200).json({ success: true, message: "Logout successful" });
 };
+
+
+export const getCurrentUser = async (req, res) => {
+  try {
+    const user = await prisma.user.findUnique({
+      where: { id: req.userId },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        createdAt: true,
+      },
+    });
+    if (!user) {
+      return res.status(401).json({ success: false, message: "Unauthorized" });
+    }
+    return res.status(200).json({ success: true, user });
+  } catch (error) {
+    console.error("Error fetching current user:", error);
+    return res.json({ success: false, message: "Failed to fetch current user" });
+  }
+}
