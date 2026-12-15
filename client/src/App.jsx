@@ -5,6 +5,8 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import { useState } from "react";
 import { Navigate } from "react-router-dom";
+import { useEffect } from "react";
+import api from "./api";
 
 import {
   Card,
@@ -53,6 +55,31 @@ function AuthScreen() {
 
 function App() {
   const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const result = await api.get("/api/auth/get-user");
+        console.log(result);
+        setUser(result.data.user);
+        setLoading(false);
+      } catch (error) {
+        console.error("Error checking authentication:", error);
+        setUser(null);
+        setLoading(false);
+      }
+    };
+    checkAuth();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <div className="size-8 animate-spin rounded-full border-2 border-muted border-t-blue-500" />
+      </div>
+    );
+  }
 
   return (
     <Routes>
@@ -62,10 +89,28 @@ function App() {
       />
       <Route
         path="/login"
-        element={user ? <Navigate to="/Dashboard" replace /> : <Login onLogin={setUser} />}
+        element={
+          user ? (
+            <Navigate to="/Dashboard" replace />
+          ) : (
+            <Login onLogin={setUser} />
+          )
+        }
       />
-      <Route path="/register" element={user ? <Navigate to = "/Dashboard" replace/> :<Register onLogin={setUser} />} />
-      <Route path="/Dashboard" element={ user ?<Dashboard user={user}/> : <Navigate to="/" replace/>} />
+      <Route
+        path="/register"
+        element={
+          user ? (
+            <Navigate to="/Dashboard" replace />
+          ) : (
+            <Register onLogin={setUser} />
+          )
+        }
+      />
+      <Route
+        path="/Dashboard"
+        element={user ? <Dashboard user={user} /> : <Navigate to="/" replace />}
+      />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
