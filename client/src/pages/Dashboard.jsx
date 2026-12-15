@@ -1,9 +1,10 @@
+import Navbar from "@/components/Navbar";
 import React from "react";
 
-function Dashboard({user}) {
+function Dashboard({onLogout}) {
   return (
-    <div className="text-3xl text-brown-600">
-      {user.name}
+    <div className="min-h-screen bg-background">
+      <Navbar setUser={onLogout} />
     </div>
   );
 }
